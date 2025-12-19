@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Check Certificato</title>
+  <style>
+    :root{
+      --teal1:#08D0BE;   /* примерно как на скрине */
+      --teal2:#058886;
+      --lime:#C4EB44;
+      --white:#ffffff;
+      --text:#7f7f7f;
+      --green:#2BB673;  /* круг с галкой */
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      min-height:100vh;
+      background: linear-gradient(165deg, var(--teal1), var(--teal2));
+      display:flex;
+      justify-content:center;
+      color:#1d1d1d;
+    }
+
+    .wrap{
+      width:min(430px, 92vw);
+      padding:18px 0 34px;
+    }
+
+    /* Верхняя “кнопка” как у них */
+    .topbar{
+      display:flex;
+      justify-content:flex-start;
+      margin:0 2px 10px;
+    }
+    .backpill{
+      background: rgba(120, 255, 130, 0.35);
+      color:#0b3a2b;
+      padding:10px 16px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:16px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Баннер */
+    .hero{
+      position:relative;
+      height:290px;
+      border-radius:0;
+      overflow:hidden;
+    }
+
+    /* Кружочки как на скрине */
+    .bubble{ position:absolute; border-radius:999px; }
+    .b1{ width:170px; height:170px; left:-35px; top:80px; background:var(--lime); }
+    .b2{ width:190px; height:190px; left:165px; top:55px; background:#00d6c3; }
+    .b3{ width:72px; height:72px; left:305px; top:115px; background:#fff; }
+
+    .student{
+      position:absolute;
+      right:16px;
+      bottom:-10px;
+      width:230px;
+      filter: drop-shadow(0 14px 22px rgba(0,0,0,.22));
+    }
+
+    /* Карточка */
+    .card{
+      background:var(--white);
+      margin-top:-8px;
+      padding:28px 22px 18px;
+    }
+
+    .row{
+      font-size:20px;
+      line-height:1.7;
+      color:var(--text);
+      font-weight:500;
+      letter-spacing:.2px;
+    }
+
+    .checkWrap{
+      display:flex;
+      justify-content:center;
+      padding:30px 0 10px;
+    }
+    .check{
+      width:230px;
+      height:230px;
+      border-radius:999px;
+      background:var(--green);
+      display:grid;
+      place-items:center;
+    }
+    .check svg{
+      width:120px;
+      height:120px;
+      fill:none;
+      stroke:#fff;
+      stroke-width:16;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    .valid{
+      color:var(--text);
+      font-size:20px;
+      padding:10px 0 6px;
+    }
+
+    .footer{
+      margin-top:16px;
+      display:flex;
+      justify-content:center;
+    }
+    .pill{
+      padding:12px 22px;
+      border-radius:999px;
+      background: rgba(0,0,0,.15);
+      color:#eaffff;
+      backdrop-filter: blur(10px);
+      font-size:18px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="backpill">Torna ai Pacchetti</div>
+    </div>
+
+    <div class="hero">
+      <div class="bubble b1"></div>
+      <div class="bubble b2"></div>
+      <div class="bubble b3"></div>
+
+      <!-- Можно заменить на свою PNG/WebP. Сейчас стоит их “студент”. -->
+      <img class="student"
+           src="https://waitaly.net/wp-content/uploads/2024/01/element-image-associatio-banner-1.png"
+           alt="student" />
+    </div>
+
+    <div class="card">
+      <div class="row">Nome: Dias</div>
+      <div class="row">Cognome: Jumaliyev</div>
+      <div class="row">Data di Nascita: 2005-01-08</div>
+      <div class="row">Luogo di nascita: Pisa, Italy</div>
+      <div class="row">Motivo del soggiorno in Italia: Studio</div>
+
+      <div class="checkWrap">
+        <div class="check" aria-label="valid">
+          <svg viewBox="0 0 64 64">
+            <path d="M14 34 L28 46 L50 18"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="valid">Certificato valido</div>
+    </div>
+
+    <div class="footer">
+      <div class="pill">waitaly.net</div>
+    </div>
+  </div>
+</body>
+</html>
